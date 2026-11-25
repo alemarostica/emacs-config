@@ -10,8 +10,9 @@
  '(package-selected-packages
    '(ample-theme auctex avy badger-theme borland-blue-theme company
                  consult consult-eglot consult-todo cuda-mode
-                 cyberpunk-theme diff-hl embark embark-consult expreg
-                 go-mode gradle-mode hl-todo indent-bars magit
+                 cyberpunk-theme dashboard diff-hl embark
+                 embark-consult expreg go-mode gradle-mode helpful
+                 hl-todo indent-bars javascript-mode js-mode magit
                  magit-todos marginalia modus-themes move-text
                  multiple-cursors nimbus-theme orderless projectile
                  pulsar pyvenv rainbow-delimiters rust-mode sideline

@@ -34,6 +34,10 @@
 (scroll-bar-mode 0)
 (global-hl-line-mode 1)
 
+;;; Appearance
+(set-frame-parameter nil 'alpha-background 85)
+(add-to-list 'default-frame-alist '(alpha-background . 85))
+
 ;;; QOL stuff
 (recentf-mode 1)
 (setq recentf-max-saved-items 200)
@@ -299,8 +303,8 @@
   :custom (projectile-ignored-projects '("~/" "/tmp")))
 
 (use-package multiple-cursors
-  :bind (("C-<" . mc/mark-next-like-this)
-         ("C->" . mc/mark-previous-like-this)))
+  :bind (("C->" . mc/mark-next-like-this)
+         ("C-<" . mc/mark-previous-like-this)))
 
 ;;; Language Specifics
 
@@ -386,10 +390,23 @@
             (setq-local company-backends '(company-capf))
             (setq-local company-minimum-prefix-length 1)))
 
+(use-package holtzman
+  :load-path "/home/alessandro/Programs/emacs-texpresso-view"
+  :commands holtzman
+  :custom
+  (holtzman-binary "/home/alessandro/Programs/texpresso/build/texpresso")
+  (holtzman-follow-cursor t))
+  
 ;;; Keybinds and other
 (global-set-key (kbd "<f5>") 'compile)
 (global-set-key (kbd "<f6>") 'recompile)
 (keymap-global-set "C-c c" 'comment-or-uncomment-region)
+
+(with-eval-after-load 'eglot
+  (add-to-list 'eglot-server-programs
+               '(tcl-mode . ("/home/alessandro/Programs/tcl-lsp-server"))))
+
+(add-hook 'tcl-mode-hook #'eglot-ensure)
 
 (when (file-exists-p custom-file)
   (load custom-file))
