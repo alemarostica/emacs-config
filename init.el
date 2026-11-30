@@ -143,7 +143,9 @@
   :custom
   (completion-styles '(orderless basic))
   (completion-category-defaults nil)
-  (completion-category-overrides '((file (styles basic partial-completion)))))
+  (completion-category-overrides '((file (styles basic partial-completion))
+                                   (eglot (styles orderless basic))
+                                   (eglot-capf (styles orderless basic)))))
 
 (use-package marginalia
   :init (marginalia-mode))
@@ -201,13 +203,52 @@
   (sp-highlight-wrap-tag-overlay nil)
   :config (require 'smartparens-config))
 
-(use-package company
-  :hook ((prog-mode LaTeX-mode) . company-mode)
+(use-package corfu
   :custom
-  (company-idle-delay 0.1)
-  (company-echo-delay 0.1)
-  (company-minimum-prefix-length 2)
-  (company-backends '((company-capf :with company-dabbrev-code))))
+  ;; auto popup
+  (corfu-auto t)
+  (corfu-auto-delay 0.2)
+  (corfu-auto-prefix 1)
+  (corfu-separator ?\s)
+  (corfu-quit-at-boundary 'separator)
+  (corfu-quit-no-match 'separator)
+  ;; TAB-and-Go, but buffer only changed on commit
+  (corfu-cycle t)
+  (corfu-preselect 'prompt)
+  (corfu-preview-current nil)
+  ;; documentation popup
+  (corfu-popupinfo-delay '(0.5 . 0.2))
+  ;; one line signature
+  (corfu-echo-delay '(0.2 . 0.1))
+  :bind
+  (:map corfu-map
+        ([tab] . corfu-next)
+        ([backtab] . corfu-previous))
+  :init
+  (global-corfu-mode)
+  :config
+  (require 'corfu-info)
+  (corfu-popupinfo-mode 1) ;; M-g go to definition, M-h full docs
+  (corfu-echo-mode 1) ;; M-t toggle docs popup
+  (corfu-history-mode 1))
+
+(use-package nerd-icons-corfu
+  :after corfu
+  :config
+  (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter))
+
+(use-package emacs
+  :custom
+  ;; (tab-always-indent 'complete)
+  (text-mode-ispell-word-completion nil))
+
+;; (use-package company
+;;   :hook ((prog-mode LaTeX-mode) . company-mode)
+;;   :custom
+;;   (company-idle-delay 0.1)
+;;   (company-echo-delay 0.1)
+;;   (company-minimum-prefix-length 2)
+;;   (company-backends '((company-capf :with company-dabbrev-code)))) 
 
 (use-package indent-bars
   :hook (prog-mode . indent-bars-mode)
@@ -385,18 +426,13 @@
   :mode ("\\.tex\\'" . LaTeX-mode)
   :hook (LaTeX-mode . eglot-ensure))
 
-(add-hook 'LaTeX-mode-hook
-          (lambda ()
-            (setq-local company-backends '(company-capf))
-            (setq-local company-minimum-prefix-length 1)))
-
 (use-package holtzman
   :load-path "/home/alessandro/Programs/emacs-texpresso-view"
   :commands holtzman
   :custom
   (holtzman-binary "/home/alessandro/Programs/texpresso/build/texpresso")
   (holtzman-follow-cursor t))
-  
+
 ;;; Keybinds and other
 (global-set-key (kbd "<f5>") 'compile)
 (global-set-key (kbd "<f6>") 'recompile)

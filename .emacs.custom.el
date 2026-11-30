@@ -8,13 +8,13 @@
    '("9e5516f545fc5814f929dc36170e51e874d396bee74dcf50f09553db82a27def"
      default))
  '(package-selected-packages
-   '(ample-theme auctex avy badger-theme borland-blue-theme company
-                 consult consult-eglot consult-todo cuda-mode
-                 cyberpunk-theme dashboard diff-hl embark
-                 embark-consult expreg go-mode gradle-mode helpful
-                 hl-todo indent-bars javascript-mode js-mode magit
-                 magit-todos marginalia modus-themes move-text
-                 multiple-cursors nimbus-theme orderless projectile
+   '(ample-theme auctex avy badger-theme borland-blue-theme consult
+                 consult-eglot consult-todo cuda-mode cyberpunk-theme
+                 dashboard diff-hl embark embark-consult expreg
+                 go-mode gradle-mode helpful hl-todo indent-bars
+                 javascript-mode js-mode magit magit-todos marginalia
+                 modus-themes move-text multiple-cursors
+                 nerd-icons-corfu nimbus-theme orderless projectile
                  pulsar pyvenv rainbow-delimiters rust-mode sideline
                  sideline-eglot sideline-flymake smartparens vertico
                  vundo winum yasnippet yasnippet-snippets)))
